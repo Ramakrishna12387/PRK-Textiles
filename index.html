@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PRK Textiles | Luxury Clothing & Saree Collection</title>
+<title>PRK Textiles | Luxury Clothing &amp; Saree Collection</title>
 <meta name="description" content="Discover sarees, kurtis, chudithars, shirts and family fashion at PRK Textiles, Aanaikulam, Tenkasi.">
 <meta name="theme-color" content="#090909">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,8 +22,8 @@ a{color:inherit}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(8,8,8,.96);backdrop-filter:blur(8px);border-bottom:1px solid #4b3919}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#090909;z-index:30}
 .bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#e3c47c;min-width:0}
-.brand img{height:54px;width:auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#e3c47c;min-width:0}
+.brand img{height:52px;width:52px;object-fit:cover;border-radius:50%;border:1.5px solid #d4af62;background:#f7f4ed}
 .brand span{font:600 1.35rem/1.1 "Cormorant Garamond",serif}
 nav{display:flex;gap:22px;align-items:center}
 nav a{text-decoration:none;font-weight:500;color:#eee2c8}
@@ -35,7 +35,8 @@ nav a:hover{color:var(--gold)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:700}
 .hero p{max-width:46ch;color:#c2b59e;font-size:1.1rem;margin:18px 0 28px}
-.hero .logo{justify-self:center;width:min(100%,340px);filter:drop-shadow(0 18px 35px #000)}
+.hero .logo-wrap{justify-self:center;width:min(100%,350px);background:#f7f4ed;border-radius:24px;padding:14px;border:2px solid #c9a45b;box-shadow:0 18px 45px #000b}
+.hero .logo{width:100%;height:auto;display:block;border-radius:14px}
 .btn{display:inline-block;background:linear-gradient(135deg,#e5c77f,#a77c2c);color:#111;font-weight:600;padding:12px 24px;border-radius:999px;text-decoration:none;font-family:Jost,sans-serif;border:0;cursor:pointer}
 .btn:hover{background:#f0d99d}
 .btn.alt{background:transparent;color:#e3c47c;border:1.5px solid #c9a45b}
@@ -57,7 +58,7 @@ section{padding:68px 0}
 .card small{color:#c2b59e}
 .price{font-weight:500;color:#e3c47c}
 .card .stock{font-size:.82rem;color:#c8b88e}
-.card .btn{margin-top:8px}
+.card .btn{margin-top:auto}
 .empty,.offer{background:#17130d;color:#eee2c8}
 .empty{grid-column:1/-1;border-radius:14px;padding:26px}
 .offers{background:#100e0a}
@@ -67,7 +68,7 @@ section{padding:68px 0}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .about .panel{background:linear-gradient(135deg,#2a2111,#111);border-radius:20px;padding:36px;color:#e3c47c;border:1px solid #5c4520;font:600 1.9rem/1.25 "Cormorant Garamond",serif}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;cursor:pointer;border:1px solid #3a2d18}
 .contact{background:#12100c}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .box{background:#171717;border:1px solid #3b2e19;border-radius:16px;padding:24px}
@@ -97,9 +98,9 @@ dialog p{color:#c2b59e;margin:8px 0 18px}
 nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#090909;border-bottom:1px solid #4b3919;padding:8px 20px}
 nav.open{display:flex}nav a{padding:12px 0}
 .menu{display:block}
-.brand span{font-size:1.05rem}.brand img{height:44px}
+.brand span{font-size:1.05rem}.brand img{height:44px;width:44px}
 .hero .wrap,.about{grid-template-columns:1fr}
-.hero .logo{order:-1;width:200px}
+.hero .logo-wrap{order:-1;width:240px}
 .gal{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -107,7 +108,7 @@ nav.open{display:flex}nav a{padding:12px 0}
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#top" id="brandLink"><span>PRK Textiles</span></a>
+<a class="brand" href="#top"><img src="logo.jpg" alt="PRK Textiles logo"><span>PRK Textiles</span></a>
 <div class="tools">
 <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#products">Products</a><a href="#offers">Offers</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="admin.html">Owner Dashboard</a></nav>
 <button class="cartbtn" id="cartbtn">Cart (<span id="cc">0</span>)</button>
@@ -121,7 +122,9 @@ nav.open{display:flex}nav a{padding:12px 0}
 <p>Sarees, chudithars, linen cotton, shirts and children’s wear, chosen with care. Add what you like to your cart and send the order on WhatsApp.</p>
 <div class="btns"><a class="btn" href="#products">Shop now</a><a class="btn alt" href="https://www.instagram.com/prk_textiles/" target="_blank" rel="noopener">Follow us on Instagram</a></div>
 </div>
-<div class="logo" id="heroMark" style="text-align:center;font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:#e3c47c;border:1px solid #8f6c2d;border-radius:24px;padding:48px 24px;background:#14100a">PRK<br><span style="font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;color:#cbb98f">Textiles</span></div>
+<div class="logo-wrap">
+  <img class="logo" src="logo.jpg" alt="PRK Textiles – Tradition | Quality | Style">
+</div>
 </div></div>
 
 <section id="products"><div class="wrap">
@@ -148,7 +151,7 @@ nav.open{display:flex}nav a{padding:12px 0}
 </div></section>
 
 <section id="gallery" style="background:#100e0a"><div class="wrap">
-<div class="head"><h2>Gallery</h2><p>A look at our collection in the shop.</p></div>
+<div class="head"><h2>Gallery</h2><p>A look at our saree collection in the shop.</p></div>
 <div class="gal" id="gal"></div>
 </div></section>
 
@@ -170,18 +173,336 @@ nav.open{display:flex}nav a{padding:12px 0}
 
 <script>
 const SUPABASE_URL = 'https://fpiusepbsbksmfspxeui.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_5qwc1muvEL_APMA6VrT0RQ_uaqGihy-';
+const SUPABASE_ANON_KEY = 'sb_publishable_5qwc1muvEL_APMA6VrT0RQ_uaqGihy-n';
 const WA_NUMBER = '919094344662';
 const CATS = ["All", "Sarees", "Chudithar", "Kurtis", "Vestie", "Shirts", "T-Shirts", "Blouses", "Readymade", "Dresses", "Linen cotton", "Children’s collection"];
-const FALLBACK_PRODUCTS = [
-  { id: "sample-1", name: "Kanchipuram Silk Saree", category: "Sarees", price: 0, stock: null, sizes: [], colors: [], description: "Rich woven saree collection. Message us on WhatsApp for latest colours, sizes and price.", image_url: "" },
-  { id: "sample-2", name: "Everyday Linen Cotton Shirt", category: "Shirts", price: 0, stock: null, sizes: ["M", "L", "XL"], colors: [], description: "Breathable cotton wear for daily comfort. Ask on WhatsApp for available shades.", image_url: "" }
+
+const CATALOG_PRODUCTS = [
+  {
+    "id": "prk-01",
+    "name": "Silk Saree Collection – Leaf & Paisley Motif",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-01.jpg"
+  },
+  {
+    "id": "prk-02",
+    "name": "Coffee Brown Silk Saree with Gold Temple Border",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-02.jpg"
+  },
+  {
+    "id": "prk-03",
+    "name": "Coffee Brown Silk Saree – Classic Border Edition",
+    "category": "Sarees",
+    "price": 575,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-03.jpg"
+  },
+  {
+    "id": "prk-04",
+    "name": "Triple Shade Silk Saree Trio – Brown, Teal & Maroon",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-04.jpg"
+  },
+  {
+    "id": "prk-05",
+    "name": "Dual Tone Silk Saree – Olive Pink & Royal Blue",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-05.jpg"
+  },
+  {
+    "id": "prk-06",
+    "name": "Traditional Silk Saree Trio – Brown, Navy & Emerald",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-06.jpg"
+  },
+  {
+    "id": "prk-07",
+    "name": "Navy Blue Striped Zari Silk Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-07.jpg"
+  },
+  {
+    "id": "prk-08",
+    "name": "Royal Navy Zari Stripe Silk Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-08.jpg"
+  },
+  {
+    "id": "prk-09",
+    "name": "Sukanya Floral Printed Saree with Blouse",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-09.jpg"
+  },
+  {
+    "id": "prk-10",
+    "name": "Temple Border Silk Saree Duo – Brown & Green",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-10.jpg"
+  },
+  {
+    "id": "prk-11",
+    "name": "Temple Border Silk Saree Duo – Violet & Maroon",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-11.jpg"
+  },
+  {
+    "id": "prk-12",
+    "name": "Deep Violet Silk Saree with Pink Mango Border",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-12.jpg"
+  },
+  {
+    "id": "prk-13",
+    "name": "Violet & Magenta Paisley Border Silk Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-13.jpg"
+  },
+  {
+    "id": "prk-14",
+    "name": "Royal Blue Crape Saree with Turquoise Mango Border",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-14.jpg"
+  },
+  {
+    "id": "prk-15",
+    "name": "Surbhi Crape Violet Butti Silk Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-15.jpg"
+  },
+  {
+    "id": "prk-16",
+    "name": "Royal Blue Crape Silk Saree – Mango Border",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-16.jpg"
+  },
+  {
+    "id": "prk-17",
+    "name": "Sonakshi Plum Paisley Rich Pallu Saree",
+    "category": "Sarees",
+    "price": 1005,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-17.jpg"
+  },
+  {
+    "id": "prk-18",
+    "name": "Sonakshi Copper Brown Floral Border Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-18.jpg"
+  },
+  {
+    "id": "prk-19",
+    "name": "Magenta Soft Silk Saree with Gold Border",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-19.jpg"
+  },
+  {
+    "id": "prk-20",
+    "name": "Sonakshi Peacock Teal Rich Pallu Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-20.jpg"
+  },
+  {
+    "id": "prk-21",
+    "name": "White Beauty Zalar Lavender Daisy Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-21.jpg"
+  },
+  {
+    "id": "prk-22",
+    "name": "Emerald Green Soft Silk Saree with Gold Zari",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-22.jpg"
+  },
+  {
+    "id": "prk-23",
+    "name": "Navy Blue Gold Stripe Border Silk Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-23.jpg"
+  },
+  {
+    "id": "prk-24",
+    "name": "White Beauty Zalar Lavender Floral Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-24.jpg"
+  },
+  {
+    "id": "prk-25",
+    "name": "Golden Yellow Beaded Work Silk Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-25.jpg"
+  },
+  {
+    "id": "prk-26",
+    "name": "Champagne Gold Paisley Beaded Silk Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-26.jpg"
+  },
+  {
+    "id": "prk-27",
+    "name": "White Beauty Zalar Lemon Floral Scallop Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-27.jpg"
+  },
+  {
+    "id": "prk-28",
+    "name": "Mustard Gold Handwork Silk Saree",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-28.jpg"
+  },
+  {
+    "id": "prk-29",
+    "name": "Teal Floral Marsh Mellow Saree with Blouse",
+    "category": "Sarees",
+    "price": 0,
+    "stock": null,
+    "sizes": [],
+    "colors": [],
+    "description": "Soft silk & designer saree collection from PRK Textiles. Message us on WhatsApp for colours, blouse details and price.",
+    "image_url": "images/product-29.jpg"
+  }
 ];
 
 const hasSupabaseConfig = SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_REAL_SUPABASE_ANON_KEY');
 const db = (window.supabase && hasSupabaseConfig) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-let allProducts = [];
+let allProducts = [...CATALOG_PRODUCTS];
 let activeCat = 'All';
 let cart = JSON.parse(localStorage.getItem('prk_cart_v1') || '[]');
 let currentDialogProduct = null;
@@ -254,7 +575,7 @@ function renderProducts() {
 
     const img = document.createElement('img');
     img.className = 'ph';
-    img.src = p.image_url || '';
+    img.src = p.image_url || 'logo.jpg';
     img.alt = p.name || 'Product';
     img.loading = 'lazy';
     img.onclick = () => openProductDialog(p);
@@ -292,13 +613,13 @@ function renderProducts() {
     grid.appendChild(card);
   });
 
-  renderGallery(list);
+  renderGallery(allProducts);
 }
 
 function renderGallery(list) {
   const gal = $('gal');
   gal.innerHTML = '';
-  const withImgs = list.filter(p => p.image_url).slice(0, 4);
+  const withImgs = list.filter(p => p.image_url).slice(0, 8);
   withImgs.forEach(p => {
     const im = document.createElement('img');
     im.src = p.image_url;
@@ -311,7 +632,7 @@ function renderGallery(list) {
 
 function openProductDialog(p) {
   currentDialogProduct = p;
-  $('dimg').src = p.image_url || '';
+  $('dimg').src = p.image_url || 'logo.jpg';
   $('dimg').alt = p.name || '';
   $('dn').textContent = p.name || '';
   const meta = [p.description || '', p.sizes?.length ? 'Sizes: ' + p.sizes.join(', ') : '', p.colors?.length ? 'Colours: ' + p.colors.join(', ') : ''].filter(Boolean).join(' • ');
@@ -339,7 +660,7 @@ function updateCartBadge() {
 function addToCart(p) {
   const existing = cart.find(i => String(i.id) === String(p.id));
   if (existing) existing.qty += 1;
-  else cart.push({ id: p.id, name: p.name, category: p.category, price: Number(p.price || 0), image_url: p.image_url || '', qty: 1 });
+  else cart.push({ id: p.id, name: p.name, category: p.category, price: Number(p.price || 0), image_url: p.image_url || 'logo.jpg', qty: 1 });
   saveCart();
 }
 
@@ -371,7 +692,7 @@ function renderCart() {
     row.className = 'line';
 
     const im = document.createElement('img');
-    im.src = item.image_url || '';
+    im.src = item.image_url || 'logo.jpg';
     im.alt = item.name || '';
 
     const info = document.createElement('div');
@@ -408,31 +729,22 @@ $('search').addEventListener('input', renderProducts);
 $('sort').addEventListener('change', renderProducts);
 
 async function loadProductsFromSupabase() {
+  allProducts = [...CATALOG_PRODUCTS];
   if (!db) {
-    allProducts = FALLBACK_PRODUCTS;
-    $('shopStatus').textContent = 'Showing sample items. Add your Supabase anon key in index.html to load live products.';
+    $('shopStatus').textContent = `Showing ${allProducts.length} collection item(s)`;
     renderProducts();
     return;
   }
 
-  $('shopStatus').textContent = 'Loading live products…';
   const { data, error } = await db
     .from('prk_products')
     .select('*')
     .order('created_at', { ascending: false });
 
-  if (error) {
-    console.error('Supabase fetch error:', error.message);
-    allProducts = FALLBACK_PRODUCTS;
-    $('shopStatus').textContent = 'Could not load live products (' + error.message + ').';
-    renderProducts();
-    return;
+  if (!error && Array.isArray(data) && data.length > 0) {
+    allProducts = [...data, ...CATALOG_PRODUCTS];
   }
-
-  allProducts = data || [];
-  $('shopStatus').textContent = allProducts.length
-    ? `Showing ${allProducts.length} live product(s) from PRK Textiles`
-    : 'No products published yet.';
+  $('shopStatus').textContent = `Showing ${allProducts.length} collection item(s)`;
   renderProducts();
 }
 
@@ -447,6 +759,7 @@ function subscribeRealtimeProducts() {
 
 renderCats();
 updateCartBadge();
+renderProducts();
 loadProductsFromSupabase();
 subscribeRealtimeProducts();
 </script>
