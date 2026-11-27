@@ -23,7 +23,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#090909;z-index:30}
 .bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#e3c47c;min-width:0}
-.brand-seal{height:46px;width:46px;border-radius:50%;border:1.5px solid #d4af62;background:radial-gradient(circle,#2c2312,#110e08);display:grid;place-items:center;font:700 1.05rem/1 "Cormorant Garamond",serif;color:#f3dc9f;flex-shrink:0}
+.brand-logo{height:48px;width:48px;flex-shrink:0}
 .brand span{font:600 1.35rem/1.1 "Cormorant Garamond",serif}
 nav{display:flex;gap:22px;align-items:center}
 nav a{text-decoration:none;font-weight:500;color:#eee2c8}
@@ -35,10 +35,8 @@ nav a:hover{color:var(--gold)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:700}
 .hero p{max-width:46ch;color:#c2b59e;font-size:1.1rem;margin:18px 0 28px}
-.hero .emblem{justify-self:center;width:min(100%,330px);aspect-ratio:1/1;border-radius:50%;border:2px solid #c9a45b;background:radial-gradient(circle at 30% 25%,#312613,#120f09 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-shadow:0 20px 50px #000c,inset 0 0 0 10px #d4af6218}
-.hero .emblem strong{font:700 4rem/1 "Cormorant Garamond",serif;color:#f3dc9f;letter-spacing:3px}
-.hero .emblem span{font:600 1.15rem/1.2 "Cormorant Garamond",serif;letter-spacing:5px;color:#d4af62;margin-top:6px}
-.hero .emblem small{font-size:.7rem;letter-spacing:2.5px;color:#b8ad9b;margin-top:12px;text-transform:uppercase}
+.hero .hero-logo-box{justify-self:center;width:min(100%,320px);aspect-ratio:1/1;border-radius:50%;border:2px solid #c9a45b;background:radial-gradient(circle at 35% 25%,#2d2312,#120f09 72%);padding:26px;display:grid;place-items:center;box-shadow:0 20px 50px #000c,inset 0 0 0 10px #d4af6214}
+.hero .hero-logo-box svg{width:100%;height:100%;display:block}
 .btn{display:inline-block;background:linear-gradient(135deg,#e5c77f,#a77c2c);color:#111;font-weight:600;padding:12px 24px;border-radius:999px;text-decoration:none;font-family:Jost,sans-serif;border:0;cursor:pointer}
 .btn:hover{background:#f0d99d}
 .btn.alt{background:transparent;color:#e3c47c;border:1.5px solid #c9a45b}
@@ -101,8 +99,7 @@ nav.open{display:flex}nav a{padding:12px 0}
 .menu{display:block}
 .brand span{font-size:1.05rem}
 .hero .wrap,.about{grid-template-columns:1fr}
-.hero .emblem{order:-1;width:220px}
-.hero .emblem strong{font-size:2.8rem}
+.hero .hero-logo-box{order:-1;width:210px;padding:18px}
 .gal{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -110,7 +107,17 @@ nav.open{display:flex}nav a{padding:12px 0}
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><div class="brand-seal">PRK</div><span>PRK Textiles</span></a>
+<a class="brand" href="#top" aria-label="PRK Textiles Home">
+  <svg class="brand-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="60" cy="60" r="55" stroke="#d4af62" stroke-width="2.5"/>
+    <circle cx="60" cy="60" r="49" stroke="#d4af62" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M60 22C65 22 68 26 67 31C66 35 62 37 59 36C55 35 53 31 54 27C55 24 57 22 60 22Z" fill="#f3dc9f"/>
+    <path d="M41 55C45 43 55 38 66 39C75 40 81 47 78 56C75 64 64 66 56 64C48 62 43 68 38 76C45 73 54 71 63 73C71 75 78 72 83 66" stroke="#f3dc9f" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M47 64C53 71 62 76 74 77" stroke="#d4af62" stroke-width="2" stroke-linecap="round"/>
+    <text x="60" y="96" text-anchor="middle" fill="#f8e5b2" font-family="Cormorant Garamond, Georgia, serif" font-size="25" font-weight="700" letter-spacing="2">PRK</text>
+  </svg>
+  <span>PRK Textiles</span>
+</a>
 <div class="tools">
 <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#products">Products</a><a href="#offers">Offers</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="admin.html">Owner Dashboard</a></nav>
 <button class="cartbtn" id="cartbtn">Cart (<span id="cc">0</span>)</button>
@@ -124,10 +131,17 @@ nav.open{display:flex}nav a{padding:12px 0}
 <p>Sarees, chudithars, linen cotton, shirts and children’s wear, chosen with care. Add what you like to your cart and send the order on WhatsApp.</p>
 <div class="btns"><a class="btn" href="#products">Shop now</a><a class="btn alt" href="https://www.instagram.com/prk_textiles/" target="_blank" rel="noopener">Follow us on Instagram</a></div>
 </div>
-<div class="emblem" aria-label="PRK Textiles – Tradition | Quality | Style">
-  <strong>PRK</strong>
-  <span>TEXTILES</span>
-  <small>Tradition | Quality | Style</small>
+<div class="hero-logo-box" role="img" aria-label="PRK Textiles – Tradition | Quality | Style">
+  <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="120" cy="120" r="110" stroke="#d4af62" stroke-width="2.5"/>
+    <circle cx="120" cy="120" r="101" stroke="#d4af62" stroke-width="1" opacity="0.7"/>
+    <circle cx="120" cy="48" r="9" stroke="#f3dc9f" stroke-width="2"/>
+    <path d="M120 57C103 65 95 81 99 98C103 111 118 114 131 110C141 107 148 113 144 123C139 134 116 135 96 142C116 146 142 146 160 135" stroke="#f3dc9f" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M104 94C116 102 132 104 148 98" stroke="#d4af62" stroke-width="2" stroke-linecap="round"/>
+    <text x="120" y="175" text-anchor="middle" fill="#f8e5b2" font-family="Cormorant Garamond, Georgia, serif" font-size="44" font-weight="700" letter-spacing="4">PRK</text>
+    <text x="120" y="198" text-anchor="middle" fill="#d4af62" font-family="Jost, sans-serif" font-size="13" font-weight="500" letter-spacing="4">TEXTILES</text>
+    <text x="120" y="216" text-anchor="middle" fill="#c2b59e" font-family="Jost, sans-serif" font-size="8.5" letter-spacing="2">TRADITION | QUALITY | STYLE</text>
+  </svg>
 </div>
 </div></div>
 
