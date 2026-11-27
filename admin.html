@@ -22,7 +22,7 @@
             --red: #a94442
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box
         }
 
@@ -750,9 +750,15 @@
     <script>
         /* Public browser key only. Never put Supabase service_role or secret keys here. */
         const SUPABASE_URL = 'https://woofhzxjmhutlscarpvd.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_5qwc1muvEL_APMA6VrT0RQ_uaqGihy-7';
+        const SUPABASE_ANON_KEY = 'YOUR_REAL_SUPABASE_ANON_KEY';
         const BUCKET = 'prk-product-images';
         const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let currentUser = null;
+        let products = [];
+        let realtime = null;
+        let selectedFile = null;
+
         const $ = id => document.getElementById(id);
         const say = (id, msg) => $(id).textContent = msg;
         function toast(msg) { $('toast').textContent = msg; $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2600) }
@@ -766,7 +772,9 @@
         $('loginForm').addEventListener('submit', async e => {
             e.preventDefault(); say('loginMsg', ''); $('loginBtn').disabled = true; $('loginBtn').textContent = 'Checking secure access…';
             try {
-                if (SUPABASE_ANON_KEY.startsWith('PASTE_')) throw new Error('First add your Supabase public anon/publishable key inside admin.html.');
+                if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'YOUR_REAL_SUPABASE_ANON_KEY' || SUPABASE_ANON_KEY.startsWith('PASTE_')) {
+                    throw new Error('First add your Supabase public anon key inside admin.html.');
+                }
                 const { data, error } = await client.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
                 if (error) throw error;
                 let ok = false; try { ok = await isApprovedOwner(data.user) } catch (err) { await client.auth.signOut(); throw new Error('Could not verify owner access. Check the prk_admins table and RLS setup.') }
